@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 9 History — Unit 4 Interactive Assessment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .ethiopic {
+      font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+    .option-btn {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-btn:not(:disabled):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.12);
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    .speaking-pulse::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 2px solid #4f46e5;
+      animation: pulseRing 1.4s infinite;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 via-indigo-50/40 to-amber-50/40">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-700 to-blue-800 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          H9
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Grade 9 History — Unit 4</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">The Middle Ages and Early Modern World, c. 500 to 1750s</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- British Female Narrator Controls -->
+        <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1.5 rounded-xl border border-slate-200">
+          <button id="narratorToggleBtn" type="button" onclick="toggleAutoNarrate()" title="Toggle Auto-Narration (British Female Voice)"
+            class="relative flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-700 text-white hover:bg-indigo-800 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+            </svg>
+            <span id="narratorStatusText">UK Voice: ON</span>
+          </button>
+          <button id="readAloudBtn" type="button" onclick="narrateCurrentScreen()" title="Read Current Question Aloud"
+            class="p-1.5 rounded-lg text-slate-700 hover:bg-white hover:text-indigo-700 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Teacher Dashboard Button -->
+        <button type="button" onclick="openTeacherDashboard()"
+          class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <span>Teacher Dashboard</span>
+          <span id="submissionBadge" class="ml-1 bg-amber-400 text-slate-950 text-[11px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Toast Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3">
+    <span id="toastIcon" class="text-amber-400 font-bold text-lg">!</span>
+    <p id="toastMessage" class="text-sm font-medium"></p>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- SCREEN 1: REGISTRATION / WELCOME -->
+    <section id="welcomeScreen" class="glass-card rounded-3xl shadow-xl p-6 sm:p-10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800 mb-3">
+            Interactive Examination &bull; 50 Items Total
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Unit 4 Comprehensive Assessment
+          </h2>
+          <p class="text-slate-600 mt-1.5 text-sm sm:text-base">
+            The Middle Ages and Early Modern World, c. 500 to 1750s (45 Multiple-Choice + 5 Interactive Matching Items)
+          </p>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 shrink-0">
+          <div class="text-xs font-semibold text-amber-800 uppercase">Dedicated Narrator</div>
+          <div id="voiceDetectedLabel" class="text-sm font-bold text-slate-900 mt-0.5">British Female Narrator Ready</div>
+          <button type="button" onclick="testBritishVoice()" class="mt-2 text-xs font-semibold text-indigo-700 hover:text-indigo-900 underline">
+            Test British Voice Greeting
+          </button>
+        </div>
+      </div>
+
+      <!-- Rules & Features Highlight -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6">
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <div class="font-bold text-slate-900 text-sm mb-1">1. Irreversible Feedback</div>
+          <p class="text-xs text-slate-600 leading-relaxed">Selecting an option locks your answer permanently, immediately highlighting errors in red and the correct option in green.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <div class="font-bold text-slate-900 text-sm mb-1">2. Bilingual Explanations</div>
+          <p class="text-xs text-slate-600 leading-relaxed">Every item includes clear, elaborated historical explanations in both <strong>English</strong> and <strong>Amharic (አማርኛ)</strong>.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <div class="font-bold text-slate-900 text-sm mb-1">3. Email Score Report</div>
+          <p class="text-xs text-slate-600 leading-relaxed">Auto-graded results are recorded in the Teacher Dashboard and ready to send directly to <strong>mesayferedegn2@gmail.com</strong>.</p>
+        </div>
+      </div>
+
+      <!-- Student Identification Form -->
+      <form id="registrationForm" onsubmit="startQuiz(event)" class="space-y-5 mt-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="studentName" class="block text-sm font-bold text-slate-800 mb-1.5">
+              Student Full Name <span class="text-rose-600">*</span>
+            </label>
+            <input type="text" id="studentName" required placeholder="e.g., Selamawit Tadesse Bekele"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 text-sm sm:text-base" />
+          </div>
+          <div>
+            <label for="studentId" class="block text-sm font-bold text-slate-800 mb-1.5">
+              Student ID Number <span class="text-rose-600">*</span>
+            </label>
+            <input type="text" id="studentId" required placeholder="e.g., G9-0512/18"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 text-sm sm:text-base" />
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="text-xs text-slate-500">
+            All 50 items are auto-graded. Navigate freely using Back, Skip / Jump Next, or the Quick-Jump Navigator.
+          </p>
+          <button type="submit"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-700 to-blue-700 hover:from-indigo-800 hover:to-blue-800 text-white font-bold text-base shadow-lg shadow-indigo-700/20 flex items-center justify-center gap-2 transition cursor-pointer">
+            <span>Start Examination</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE QUIZ INTERFACE -->
+    <section id="quizScreen" class="hidden space-y-5">
+      <!-- Top Student & Progress Bar -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold" id="displayStudentId">ID: ---</span>
+            <span class="font-bold text-slate-800 text-sm sm:text-base" id="displayStudentName">Student Name</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-semibold">
+            <span class="text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200">
+              Score: <span id="liveScore">0</span> / 50
+            </span>
+            <span class="text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">
+              Answered: <span id="answeredCount">0</span> / 50
+            </span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-600 to-blue-500 transition-all duration-300" style="width: 2%"></div>
+        </div>
+
+        <!-- Question Navigator Strip -->
+        <div class="mt-3 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Quick Jump Navigator (1–45 MCQ &bull; 46–50 Matching)</span>
+            <button type="button" onclick="jumpToNextUnanswered()" class="text-xs font-semibold text-amber-700 hover:text-amber-900 underline">
+              Jump to Next Unanswered &rarr;
+            </button>
+          </div>
+          <div id="questionGrid" class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="glass-card rounded-3xl shadow-lg p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span id="questionCategoryBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">
+            Part I: Multiple Choice
+          </span>
+          <div class="flex items-center gap-2">
+            <span id="lockBadge" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700">
+              Answer Locked
+            </span>
+            <button type="button" onclick="narrateCurrentScreen()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 transition">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z"/>
+              </svg>
+              <span>Listen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Stem -->
+        <div class="mb-6">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 mb-1" id="questionNumberLabel">
+            Question 1 of 50
+          </div>
+          <h3 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+            Loading question...
+          </h3>
+          <p id="matchingPromptBox" class="hidden mt-3 p-4 rounded-2xl bg-amber-50/90 border border-amber-200 text-slate-900 font-semibold text-base">
+            <!-- Matching Column A item displayed prominently here -->
+          </p>
+        </div>
+
+        <!-- Options Container -->
+        <div id="optionsContainer" class="grid grid-cols-1 gap-3">
+          <!-- Options injected dynamically -->
+        </div>
+
+        <!-- Instant Bilingual Feedback Panel -->
+        <div id="feedbackPanel" class="hidden mt-6 rounded-2xl p-5 border-2 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span id="feedbackStatusBadge" class="px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wide"></span>
+              <span id="feedbackCorrectLabel" class="text-sm font-bold"></span>
+            </div>
+            <button type="button" onclick="narrateExplanation()"
+              class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/80 hover:bg-white text-slate-800 border border-slate-300 transition">
+              Read Explanation
+            </button>
+          </div>
+
+          <div class="space-y-3 text-sm leading-relaxed">
+            <div class="bg-white/85 p-3.5 rounded-xl border border-slate-200/80">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-800 mb-1">English Explanation</div>
+              <p id="explanationEn" class="text-slate-800"></p>
+            </div>
+            <div class="bg-white/85 p-3.5 rounded-xl border border-slate-200/80 ethiopic">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-1">አማርኛ ማብራሪያ (Amharic Explanation)</div>
+              <p id="explanationAm" class="text-slate-900 text-[15px]"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons (Back, Skip / Jump Next, Submit) -->
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" id="backBtn" onclick="prevQuestion()"
+            class="px-5 py-3 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+            <span>Back</span>
+          </button>
+
+          <div class="flex items-center gap-2.5 ml-auto">
+            <button type="button" id="skipBtn" onclick="skipOrNextQuestion()"
+              class="px-5 py-3 rounded-xl font-bold text-sm bg-amber-100 text-amber-900 hover:bg-amber-200 flex items-center gap-2 transition">
+              <span id="skipBtnText">Skip / Jump Next</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+
+            <button type="button" id="submitQuizBtn" onclick="submitQuiz()"
+              class="px-6 py-3 rounded-xl font-extrabold text-sm bg-emerald-700 text-white hover:bg-emerald-800 shadow-md shadow-emerald-700/20 flex items-center gap-2 transition">
+              <span>Submit Exam</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULTS & EMAIL SUBMISSION -->
+    <section id="resultScreen" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl shadow-xl p-6 sm:p-10 text-center">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 mb-3">
+          Assessment Completed &amp; Auto-Graded
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" id="resStudentName">Student Name</h2>
+        <p class="text-sm font-semibold text-slate-500 mt-1" id="resStudentId">Student ID: ---</p>
+
+        <!-- Score Summary Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 my-7 max-w-2xl mx-auto">
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+            <div class="text-xs font-bold text-indigo-800 uppercase">Total Score</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-indigo-900 mt-1" id="resTotalScore">0 / 50</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs font-bold text-emerald-800 uppercase">Percentage</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-1" id="resPercentage">0%</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="text-xs font-bold text-amber-800 uppercase">Grade</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-900 mt-1" id="resLetterGrade">-</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200">
+            <div class="text-xs font-bold text-slate-600 uppercase">Unanswered</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1" id="resUnanswered">0</div>
+          </div>
+        </div>
+
+        <!-- Primary Action: Email Score to Teacher -->
+        <div class="max-w-xl mx-auto bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6">
+          <h3 class="font-bold text-slate-900 text-base">Send Official Score Report to Teacher</h3>
+          <p class="text-xs text-slate-600 mt-1 mb-4">
+            Click below to dispatch your complete score breakdown directly to <strong class="text-slate-900">mesayferedegn2@gmail.com</strong>.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <a id="mailtoLink" href="#"
+              class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-700 to-blue-700 hover:from-indigo-800 hover:to-blue-800 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              <span>Send Score via Email</span>
+            </a>
+            <button type="button" onclick="copyReportToClipboard()"
+              class="px-5 py-3.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 font-bold text-sm transition">
+              Copy Report Text
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button type="button" onclick="openTeacherDashboard()"
+            class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 transition">
+            View Teacher Summary Dashboard
+          </button>
+          <button type="button" onclick="retakeQuiz()"
+            class="px-5 py-2.5 rounded-xl bg-slate-200 text-slate-800 font-semibold text-sm hover:bg-slate-300 transition">
+            Start New Examinee Session
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Question-by-Question Review -->
+      <div class="glass-card rounded-3xl shadow-lg p-6 sm:p-8">
+        <h3 class="text-lg font-extrabold text-slate-900 mb-4">Complete Answer Review &amp; Bilingual Explanations</h3>
+        <div id="reviewList" class="space-y-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: TEACHER NOTIFICATION & SUMMARY DASHBOARD -->
+    <section id="teacherScreen" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl shadow-xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-100 text-amber-900">
+              Instructor Portal
+            </span>
+            <h2 class="text-2xl font-extrabold text-slate-900 mt-2">Teacher Results &amp; Notification Dashboard</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Recipient Email: <strong>mesayferedegn2@gmail.com</strong> &bull; Stored in browser session</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="exportCSV()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-bold hover:bg-emerald-800 transition">
+              Export CSV
+            </button>
+            <button type="button" onclick="closeTeacherDashboard()"
+              class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold hover:bg-slate-300 transition">
+              &larr; Return
+            </button>
+          </div>
+        </div>
+
+        <!-- Class Analytics Summary -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-500 uppercase">Total Examinees</div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1" id="dashTotalStudents">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+            <div class="text-xs font-bold text-indigo-800 uppercase">Average Score</div>
+            <div class="text-2xl font-extrabold text-indigo-900 mt-1" id="dashAvgScore">0%</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs font-bold text-emerald-800 uppercase">Highest Score</div>
+            <div class="text-2xl font-extrabold text-emerald-900 mt-1" id="dashHighScore">0 / 50</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="text-xs font-bold text-amber-800 uppercase">Pass Rate (&ge;50%)</div>
+            <div class="text-2xl font-extrabold text-amber-900 mt-1" id="dashPassRate">0%</div>
+          </div>
+        </div>
+
+        <!-- Results Table -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                <th class="py-3 px-4 font-bold">#</th>
+                <th class="py-3 px-4 font-bold">Student Full Name</th>
+                <th class="py-3 px-4 font-bold">ID Number</th>
+                <th class="py-3 px-4 font-bold">Score</th>
+                <th class="py-3 px-4 font-bold">Percentage</th>
+                <th class="py-3 px-4 font-bold">Grade</th>
+                <th class="py-3 px-4 font-bold">Timestamp</th>
+                <th class="py-3 px-4 font-bold">Email Action</th>
+              </tr>
+            </thead>
+            <tbody id="dashboardTableBody" class="divide-y divide-slate-200 bg-white">
+              <tr>
+                <td colspan="8" class="py-8 text-center text-slate-500">No submissions recorded yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="py-4 text-center text-xs text-slate-500 border-t border-slate-200/70 bg-white/60">
+    Grade 9 History Interactive Assessment &bull; Unit 4: The Middle Ages and Early Modern World, c. 500 to 1750s
+  </footer>
+
+  <script>
+    // =========================================================================
+    // COMPREHENSIVE 50-ITEM QUESTION BANK (45 MCQs + 5 Interactive Matching)
+    // =========================================================================
+    const quizItems = [
+      // --- 45 MULTIPLE CHOICE QUESTIONS FROM UNIT 4 ---
+      {
+        id: 1,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — The Middle Ages in Europe',
+        question: 'Which period in Western European history is traditionally referred to as the \'Dark Age\'?',
+        options: [
+          '500 AD to 1000 AD',
+          '1000 AD to 1500 AD',
+          '1400 AD to 1700 AD',
+          '300 AD to 500 AD'
+        ],
+        correct: 0,
+        en: 'The "Dark Age" refers to the period of Western European history from 500 AD to 1000 AD, following the fall of the Western Roman Empire, when classical Greco-Roman civilization, urban life, and central authority declined.',
+        am: 'በምዕራብ አውሮፓ ታሪክ "ጨለማው ዘመን" (Dark Age) ተብሎ የሚጠራው ከ500 ዓ.ም እስከ 1000 ዓ.ም ያለው ጊዜ ሲሆን ይህም የምዕራብ ሮማ ግዛት ከወደቀ በኋላ ስልጣኔና ከተሞች ያሽቆለቆሉበት ወቅት ነበር።'
+      },
+      {
+        id: 2,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Fall of Western Rome',
+        question: 'Which of the following Germanic tribes invaded the Western Roman Empire during the fifth century AD?',
+        options: [
+          'Huns and Magyars',
+          'Anglo-Saxons and Franks',
+          'Seljuk and Ottoman Turks',
+          'Persians and Arabs'
+        ],
+        correct: 1,
+        en: 'During the fifth century AD, the weakened Western Roman Empire was invaded externally by Germanic tribes such as the Anglo-Saxons and Franks, alongside Asiatic tribes.',
+        am: 'በ5ኛው መቶ ክፍለ ዘመን ዓ.ም የተዳከመውን የምዕራብ ሮማ ግዛት ከወረሩ የጀርመን ነገዶች መካከል አንግሎ-ሳክሶኖች (Anglo-Saxons) እና ፍራንኮች (Franks) ይገኙበታል።'
+      },
+      {
+        id: 3,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Fall of Western Rome',
+        question: 'Which pair of Asiatic tribes invaded Western Europe in the fifth century AD, contributing to the collapse of the Western Roman Empire?',
+        options: [
+          'Franks and Visigoths',
+          'Anglo-Saxons and Normans',
+          'Huns and Magyars',
+          'Vandals and Ostrogoths'
+        ],
+        correct: 2,
+        en: 'Alongside Germanic invaders, the Huns and the Magyars from Asia invaded Western Europe in the fifth century AD, accelerating the collapse of Roman administration.',
+        am: 'ከጀርመን ነገዶች በተጨማሪ ከእስያ የመጡት ሁኖች (Huns) እና ማጊያሮች (Magyars) በ5ኛው መቶ ክፍለ ዘመን ምዕራብ አውሮፓን በመውረር የሮማ ግዛት እንዲፈራርስ አድርገዋል።'
+      },
+      {
+        id: 4,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Medieval Transformation',
+        question: 'What socio-economic and political change occurred in Western Europe following the fall of the Western Roman Empire?',
+        options: [
+          'Rapid growth of large industrial cities',
+          'Establishment of centralized democratic republics',
+          'Expansion of Greco-Roman maritime trade',
+          'Decline of cities and shift toward rural feudal societies'
+        ],
+        correct: 3,
+        en: 'Following the fifth-century invasions, Greco-Roman urban civilization declined, societies became predominantly rural, and feudalism emerged as the dominant socio-economic and political order.',
+        am: 'የምዕራብ ሮማ ግዛት ከወደቀ በኋላ ከተሞች እየተዳከሙ ሄዱ፤ ሕዝቡም ወደ ገጠር አኗኗር በመመለሱ ፊውዳሊዝም (Feudalism) ዋነኛው ማኅበራዊና ፖለቲካዊ ሥርዓት ሆነ።'
+      },
+      {
+        id: 5,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — European Feudalism',
+        question: 'In European feudalism, what was a \'fief\' (or \'feud\')?',
+        options: [
+          'A piece of land granted by a higher lord to a vassal in exchange for service',
+          'A written charter guaranteeing peasant freedom',
+          'A church tax paid by merchants to the Pope',
+          'A military weapon used by medieval knights'
+        ],
+        correct: 0,
+        en: 'Under the vassalage system of feudalism (500–1500 AD), a higher lord granted a piece of land called a fief (or feud) to a lower lord (vassal) in exchange for military service and loyalty.',
+        am: 'በአውሮፓ የፊውዳል ሥርዓት ውስጥ "ፊፍ" (Fief) ማለት አንድ የበላይ ጌታ ለታችኛው ባላባት (Vassal) ለሚሰጠው ወታደራዊ አገልግሎትና ታማኝነት ምትክ የሚሰጠው የመሬት ድርሻ ነው።'
+      },
+      {
+        id: 6,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Manorial System',
+        question: 'What were the basic territorial and socio-economic units of European feudalism?',
+        options: [
+          'Polis',
+          'Manors',
+          'Cantons',
+          'Provinces'
+        ],
+        correct: 1,
+        en: 'Manors (self-sufficient rural villages) formed the basic units of European feudalism, where a manorial lord exercised political, judicial, and military authority over the peasants.',
+        am: 'በአውሮፓ ፊውዳሊዝም ዘመን መሠረታዊ የኢኮኖሚና የአስተዳደር መዋቅር የነበሩት ማኖር (Manors) የሚባሉት የገጠር መንደሮች ሲሆኑ በባላባቶች ቁጥጥር ሥር ነበሩ።'
+      },
+      {
+        id: 7,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Feudal Social Structure',
+        question: 'Which social group constituted the exploited majority with no political or economic power in medieval Western Europe?',
+        options: [
+          'Knights and nobles',
+          'Bishops and higher clergy',
+          'Peasants, craftsmen, and traders',
+          'Kings and manorial lords'
+        ],
+        correct: 2,
+        en: 'While kings, nobles, knights, and higher clergy formed the ruling class, the vast majority of medieval European society consisted of peasants (serfs), craftsmen, and traders who held no political or economic power.',
+        am: 'ነገሥታት፣ መኳንንት፣ ወታደሮችና ከፍተኛ ቀሳውስት ገዢው መደብ ሲሆኑ፤ አብዛኛው የኅብረተሰብ ክፍል የነበሩት ገበሬዎች፣ የእጅ ጥበብ ባለሙያዎችና ነጋዴዎች ምንም ዓይነት የፖለቲካም ሆነ የኢኮኖሚ ሥልጣን አልነበራቸውም።'
+      },
+      {
+        id: 8,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Medieval Church',
+        question: 'Besides religious authority, which two major spheres of life were controlled by the Roman Catholic Church during the European Middle Ages?',
+        options: [
+          'Maritime trade and banking',
+          'Naval warfare and shipbuilding',
+          'Taxation of kings and coinage',
+          'Education and culture'
+        ],
+        correct: 3,
+        en: 'During the Middle Ages, the Roman Catholic Church owned vast lands, exercised authority over both rulers and commoners, and controlled education and culture across Western Europe.',
+        am: 'በመካከለኛው ዘመን የሮማ ካቶሊክ ቤተክርስቲያን ከሃይማኖታዊ ሥልጣኗ በተጨማሪ ሰፊ መሬት የነበራት ሲሆን የአውሮፓን ትምህርትና ባህል በበላይነት ትቆጣጠር ነበር።'
+      },
+      {
+        id: 9,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Byzantine Empire',
+        question: 'What was the capital city of the Byzantine (Eastern Roman) Empire?',
+        options: [
+          'Constantinople',
+          'Rome',
+          'Vienna',
+          'Adrianople'
+        ],
+        correct: 0,
+        en: 'The Byzantine Empire was the continuation of the Eastern Roman Empire after the fall of Rome in the west, with its capital at Constantinople (modern-day Istanbul).',
+        am: 'የምዕራብ ሮማ ግዛት ከወደቀ በኋላ ቀጥሎ የነበረው የምሥራቅ ሮማ ወይም ባይዛንታይን (Byzantine) ግዛት ዋና ከተማ ቁስጥንጥንያ (Constantinople / የዛሬዋ ኢስታንቡል) ነበረች።'
+      },
+      {
+        id: 10,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Byzantine Culture',
+        question: 'Which language became the official language of the Byzantine Empire?',
+        options: [
+          'Latin',
+          'Greek',
+          'Turkish',
+          'Arabic'
+        ],
+        correct: 1,
+        en: 'Unlike the Western Roman Empire where Latin dominated, Greek became the official administrative and cultural language of the Byzantine Empire.',
+        am: 'ላቲን ቋንቋ ይጠቀም ከነበረው የምዕራብ ሮማ ግዛት በተለየ መልኩ የባይዛንታይን ግዛት ይፋዊ የመንግሥት ቋንቋ ግሪክ (Greek) ነበር።'
+      },
+      {
+        id: 11,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Great Schism of 1054',
+        question: 'In what year did the Eastern Orthodox Church officially separate from the Roman Catholic Church?',
+        options: [
+          '527 AD',
+          '1096 AD',
+          '1054 AD',
+          '1453 AD'
+        ],
+        correct: 2,
+        en: 'In 1054 AD, theological, liturgical, and jurisdictional disputes between Rome and Constantinople led to the official split between the Roman Catholic Church and the Eastern Orthodox Church.',
+        am: 'በሮምና በቁስጥንጥንያ አብያተ ክርስቲያናት መካከል በተፈጠረ የሃይማኖት ሥርዓትና የሥልጣን ልዩነት ምክንያት በ1054 ዓ.ም የምሥራቅ ኦርቶዶክስ ቤተክርስቲያን ከሮማ ካቶሊክ ቤተክርስቲያን በይፋ ተለየች።'
+      },
+      {
+        id: 12,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Emperor Justinian',
+        question: 'Under which emperor did the Byzantine Empire reach the height of its territorial extent and power?',
+        options: [
+          'Constantine',
+          'Theodosius',
+          'Osman',
+          'Justinian'
+        ],
+        correct: 3,
+        en: 'The Byzantine Empire reached its peak territorial extent, military power, and architectural glory during the reign of Emperor Justinian I (r. 527–565 AD).',
+        am: 'የባይዛንታይን ግዛት በግዛት ስፋትም ሆነ በኃይል ከፍተኛ ደረጃ ላይ የደረሰው በንጉሥ ጀስቲንያን (Justinian, 527–565 ዓ.ም) የግዛት ዘመን ነበር።'
+      },
+      {
+        id: 13,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — The Crusades',
+        question: 'What was the primary objective of the European Crusades that began in 1096?',
+        options: [
+          'To liberate Christian holy lands from Seljuk Turkish control',
+          'To overthrow the Byzantine Emperor in Constantinople',
+          'To discover a direct sea route to India and China',
+          'To spread Protestant reforms across Germany'
+        ],
+        correct: 0,
+        en: 'Beginning in 1096, Christian European powers launched eight major Crusades aimed at liberating Jerusalem and the Christian holy lands from Seljuk Turkish occupation.',
+        am: 'ከ1096 ዓ.ም ጀምሮ የአውሮፓ ክርስቲያኖች ያካሄዷቸው ስምንት ዋና ዋና የመስቀል ጦርነቶች (Crusades) ዋና ዓላማ የክርስቲያን ቅዱሳን ቦታዎችን ከሴልጁክ ቱርኮች ቁጥጥር ነፃ ማውጣት ነበር።'
+      },
+      {
+        id: 14,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Battle of Manzikert',
+        question: 'At which 1071 battle did the Byzantine Empire suffer a disastrous defeat that resulted in the loss of most of Asia Minor to the Seljuk Turks?',
+        options: [
+          'Battle of Lepanto',
+          'Battle of Manzikert',
+          'Battle of Westphalia',
+          'Battle of Adrianople'
+        ],
+        correct: 1,
+        en: 'In 1071 AD, the Seljuk Turks inflicted a crushing defeat on the Byzantine army at the Battle of Manzikert, resulting in the Byzantine loss of most of Asia Minor.',
+        am: 'በ1071 ዓ.ም በተደረገው የማንዚከርት ጦርነት (Battle of Manzikert) የባይዛንታይን ሠራዊት በሴልጁክ ቱርኮች ከባድ ሽንፈት ስለደረሰበት አብዛኛውን የትንሿ እስያ (Asia Minor) ግዛቱን አጣ።'
+      },
+      {
+        id: 15,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Rise of Islam',
+        question: 'Around what year did Prophet Mohammed begin teaching Islam in Mecca?',
+        options: [
+          '570 AD',
+          '622 AD',
+          '610 AD',
+          '642 AD'
+        ],
+        correct: 2,
+        en: 'Islam arose in the Arabian Peninsula around 610 AD when Prophet Mohammed began preaching the monotheistic message of Allah in Mecca.',
+        am: 'እስልምና በዓረቢያ ባሕረ ገብ መሬት የተጀመረው ነቢዩ መሐመድ በ610 ዓ.ም ገደማ በመካ ከተማ ማስተማር ሲጀምሩ ነው።'
+      },
+      {
+        id: 16,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Meaning of Islam',
+        question: 'What does the Arabic term \'Islam\' literally mean?',
+        options: [
+          'Pilgrimage to Mecca',
+          'Struggle for justice',
+          'Peaceful coexistence',
+          'Submission to the will of Allah'
+        ],
+        correct: 3,
+        en: 'The Arabic word "Islam" literally means "submission to the will of Allah (God)," and those who practice this faith are called Muslims.',
+        am: '"እስልምና" (Islam) የሚለው ቃል ትርጉም "ለአላህ (ለፈጣሪ) ፈቃድ መገዛት" ማለት ሲሆን ተከታዮቹም ሙስሊሞች ይባላሉ።'
+      },
+      {
+        id: 17,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — The Hejira',
+        question: 'Which event in 622 AD marks the beginning year of the Islamic calendar?',
+        options: [
+          'The Hejira (migration of Prophet Mohammed from Mecca to Medina)',
+          'The conquest of Constantinople by the Ottoman Turks',
+          'The establishment of the Abbasid Caliphate in Baghdad',
+          'The birth of Prophet Mohammed in Mecca'
+        ],
+        correct: 0,
+        en: 'Facing severe persecution from the Quraysh tribe in Mecca, Prophet Mohammed and his followers migrated to Medina in 622 AD. This migration, called the Hejira, marks Year 1 of the Islamic calendar.',
+        am: 'ነቢዩ መሐመድና ተከታዮቻቸው በቁረይሽ ዓረቦች የደረሰባቸውን ስደት በመሸሽ በ622 ዓ.ም ከመካ ወደ መዲና ያደረጉት ጉዞ ሂጅራ (Hejira) የሚባል ሲሆን የእስልምና የዘመን አቆጣጠር መነሻ ዓመት ነው።'
+      },
+      {
+        id: 18,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Arab Caliphates',
+        question: 'Which two major Arab Caliphate dynasties ruled the expanding Muslim Empire during the Middle Ages following the Prophet\'s death?',
+        options: [
+          'Seljuk and Ottoman',
+          'Umayyad and Abbasid',
+          'Fatimid and Mamluk',
+          'Safavid and Mughal'
+        ],
+        correct: 1,
+        en: 'After the death of Prophet Mohammed and the early caliphs, the expanding Muslim Arab Empire was ruled successively by the Umayyad and Abbasid dynasties, stretching from Spain and North Africa to Central Asia.',
+        am: 'ከነቢዩ መሐመድ ሕልፈት በኋላ የተስፋፋውን የሙስሊም ዓረብ ግዛት በመካከለኛው ዘመን ያስተዳደሩት ሁለት ታላላቅ ሥርወ መንግሥታት ኡመያድ (Umayyad) እና አባሲድ (Abbasid) ናቸው።'
+      },
+      {
+        id: 19,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Ottoman Origins',
+        question: 'After whom were the Ottoman Turks named?',
+        options: [
+          'Sultan Mehmed II',
+          'Suleyman the Magnificent',
+          'Their chief Osman (Othman)',
+          'General Janissary'
+        ],
+        correct: 2,
+        en: 'By the end of the 13th century, the Ottoman Turks replaced the Seljuk Turks in Asia Minor; they were named after their founding tribal chief, Osman (or Othman).',
+        am: 'በ13ኛው መቶ ክፍለ ዘመን መገባደጃ ላይ የሴልጁክ ቱርኮችን የተኩት የኦቶማን ቱርኮች ስያሜያቸውን ያገኙት ኦስማን (Osman / Othman) ከተባለው መሪያቸው ነው።'
+      },
+      {
+        id: 20,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Fall of Constantinople',
+        question: 'In what year did the Ottoman Turks conquer Constantinople, rename it Istanbul, and make it their capital?',
+        options: [
+          '1336',
+          '1389',
+          '1517',
+          '1453'
+        ],
+        correct: 3,
+        en: 'In 1453 AD, the Ottoman Turks captured Constantinople—bringing the Byzantine Empire to an end—renamed the city Istanbul, and established it as their imperial capital.',
+        am: 'የኦቶማን ቱርኮች በ1453 ዓ.ም ቁስጥንጥንያን በመቆጣጠር የባይዛንታይን ግዛትን ካከተሙ በኋላ ስሟን ወደ ኢስታንቡል ቀይረው ዋና ከተማቸው አደረጓት።'
+      },
+      {
+        id: 21,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Siege of Vienna',
+        question: 'Which European capital city successfully defended itself against an Ottoman Turkish siege in 1529?',
+        options: [
+          'Vienna',
+          'Athens',
+          'Belgrade',
+          'Sofia'
+        ],
+        correct: 0,
+        en: 'After conquering the Balkans, Syria (1516), and Egypt (1517), Ottoman forces besieged Vienna, the capital of Austria, in 1529, where European defenders halted their advance.',
+        am: 'የኦቶማን ቱርኮች ባልካንን፣ ሶሪያንና ግብፅን ከተቆጣጠሩ በኋላ በ1529 ዓ.ም የኦስትሪያ ዋና ከተማ የሆነችውን ቪየናን (Vienna) ቢከቡም የአውሮፓ ኃይሎች ከተማዋን በተሳካ ሁኔታ ተከላክለዋል።'
+      },
+      {
+        id: 22,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Battle of Lepanto',
+        question: 'At which 1571 naval battle did European fleets defeat the Turkish navy, ending Ottoman expansion in Europe?',
+        options: [
+          'Battle of Manzikert',
+          'Battle of Lepanto',
+          'Battle of Nicopolis',
+          'Battle of Chaldiran'
+        ],
+        correct: 1,
+        en: 'Ottoman naval and territorial expansion into Europe was halted in 1571 when combined European fleets defeated the Ottoman navy at the Battle of Lepanto off the coast of Greece.',
+        am: 'የኦቶማን ቱርኮች በአውሮፓ ያደርጉት የነበረው መስፋፋት የገታው በ1571 ዓ.ም በግሪክ አቅራቢያ በተደረገው የሌፓንቶ የባህር ላይ ጦርነት (Battle of Lepanto) የአውሮፓ መርከቦች የቱርክን የባህር ኃይል ድል ካደረጉ በኋላ ነው።'
+      },
+      {
+        id: 23,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Ottoman Military',
+        question: 'Who were the \'janissaries\' in the Ottoman Turkish Empire?',
+        options: [
+          'Provincial tax collectors',
+          'Islamic religious judges',
+          'Highly trained elite soldiers',
+          'Foreign European merchants'
+        ],
+        correct: 2,
+        en: 'The janissaries were a highly trained, disciplined corps of elite infantry soldiers who formed the backbone of the Ottoman army and helped expand and guard the empire.',
+        am: 'ጃኒሳሪዎች (Janissaries) በኦቶማን ቱርክ ግዛት ውስጥ ከፍተኛ ወታደራዊ ሥልጠና የወሰዱ የሱልጣኑ ልዩ እግረኛ ጦር አባላት ነበሩ።'
+      },
+      {
+        id: 24,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Chinese Political Thought',
+        question: 'According to the Chinese political concept of the \'dynastic cycle,\' what happened when a ruling dynasty became corrupt and lost popular support?',
+        options: [
+          'It held national democratic elections',
+          'It merged with neighboring Korean kingdoms',
+          'It abolished the civil service examination',
+          'It lost the \'Mandate of Heaven\' and was replaced by a new dynasty'
+        ],
+        correct: 3,
+        en: 'In imperial China, rulers governed under the "Mandate of Heaven." When a dynasty became corrupt, oppressive, or weak and lost the support of the people, it was believed to have lost the Mandate of Heaven and was overthrown by a new dynasty.',
+        am: 'በጥንታዊ ቻይና የፖለቲካ ፍልስፍና መሠረት አንድ ገዢ ሥርወ መንግሥት ሙሰኛና ደካማ ሲሆን እንዲሁም የሕዝብ ድጋፍ ሲያጣ "የሰማይ ፈቃድ" (Mandate of Heaven) እንዳጣ ተቆጥሮ በአዲስ ሥርወ መንግሥት ይተካል።'
+      },
+      {
+        id: 25,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — End of Imperial China',
+        question: 'Which revolution in 1911/1912 finally ended the long succession of imperial dynasties in China?',
+        options: [
+          'The revolution that ended the Qing dynasty',
+          'The overthrow of the Qin dynasty',
+          'The peasant revolt against the Shang dynasty',
+          'The rebellion against the Chou dynasty'
+        ],
+        correct: 0,
+        en: 'China was ruled by a long succession of imperial dynasties from the Qin dynasty down to the Qing dynasty, which was finally overthrown by the Chinese Revolution of 1911/1912.',
+        am: 'ከቺን (Qin) ሥርወ መንግሥት ጀምሮ ለብዙ መቶ ዓመታት የዘለቀው የቻይና ንጉሣዊ አገዛዝ በ1911/1912 ዓ.ም በተካሄደው አብዮት የመጨረሻው የቺንግ (Qing) ሥርወ መንግሥት ሲወድቅ አብቅቷል።'
+      },
+      {
+        id: 26,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Early Capitalism',
+        question: 'What key economic practice distinguished early capitalism from previous feudal and ancient economic systems?',
+        options: [
+          'Spending wealth exclusively on pyramids and cathedrals',
+          'Using accumulated capital to enlarge productive capacity',
+          'Eliminating all long-distance international trade',
+          'Returning urban populations to self-sufficient manors'
+        ],
+        correct: 1,
+        en: 'Unlike ancient and feudal societies that poured wealth into non-productive monuments like pyramids and cathedrals, capitalism used accumulated capital to invest in and enlarge productive capacity.',
+        am: 'ቀደምት ካፒታሊዝምን ከፊውዳልና ከጥንት ሥርዓቶች የሚለየው ዋና ባህሪ የተጠራቀመ ካፒታልን ለፒራሚዶችና ለካቴድራሎች ግንባታ ከማዋል ይልቅ ምርታማነትን ለማሳደግ መጠቀሙ ነው።'
+      },
+      {
+        id: 27,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Medieval Trade',
+        question: 'Which of the following was a major obstacle faced by merchants during the revival of long-distance trade in Europe?',
+        options: [
+          'Lack of raw materials in European towns',
+          'Complete absence of currency across Europe',
+          'Transport difficulties, war insecurity, and heavy transit tolls',
+          'Prohibition of craft manufacturing by monarchs'
+        ],
+        correct: 2,
+        en: 'As long-distance trade revived in Europe, merchants faced major challenges including poor transport infrastructure, insecurity caused by wars and banditry, and heavy transit tolls (taxes).',
+        am: 'በአውሮፓ የረጅም ርቀት ንግድ ሲያንሰራራ ነጋዴዎች ያጋጠሟቸው ዋና ዋና ችግሮች የትራንስፖርት አስቸጋሪነት፣ በጦርነትና በዝርፊያ ምክንያት የሚፈጠር የፀጥታ ሥጋት እና ከፍተኛ የመንገድ ላይ ቀረጥ (Tolls) ነበሩ።'
+      },
+      {
+        id: 28,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Age of Explorations',
+        question: 'What major geopolitical event in part motivated Europeans to search for new sea routes to the Far East in the 15th century?',
+        options: [
+          'The collapse of the British navy',
+          'The Mongol invasion of Spain and Portugal',
+          'The spread of the Black Death in India',
+          'The Ottoman Turkish blockade of old overland trade routes'
+        ],
+        correct: 3,
+        en: 'In the 15th century, Ottoman Turkish control over the eastern Mediterranean and blockade of traditional overland routes to Asia motivated Europeans to seek alternative oceanic routes to the Far East.',
+        am: 'በ15ኛው መቶ ክፍለ ዘመን የኦቶማን ቱርኮች ከአውሮፓ ወደ ሩቅ ምሥራቅ የሚወስደውን የንግድ መስመር መዝጋታቸው አውሮፓውያን አዲስ የባህር ላይ መንገድ እንዲፈልጉ ገፋፍቷቸዋል።'
+      },
+      {
+        id: 29,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Pioneers of Exploration',
+        question: 'Which two European countries pioneered the Age of Explorations and Discoveries in the 15th and 16th centuries?',
+        options: [
+          'Spain and Portugal',
+          'England and Russia',
+          'Holland and Germany',
+          'Italy and France'
+        ],
+        correct: 0,
+        en: 'Sponsored by leaders such as Prince Henry the Navigator of Portugal and Queen Isabella of Spain, Spain and Portugal led European oceanic exploration in the 15th and 16th centuries.',
+        am: 'በ15ኛውና በ16ኛው መቶ ክፍለ ዘመን በአውሮፓ የአሰሳና ግኝት ጉዞዎች ቀዳሚ የነበሩት ሁለት ሀገራት ስፔን እና ፖርቹጋል ናቸው።'
+      },
+      {
+        id: 30,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Sea Route to India',
+        question: 'Which Portuguese explorer discovered a direct sea route to India and the Far East in 1498?',
+        options: [
+          'Christopher Columbus',
+          'Vasco da Gama',
+          'Ferdinand Magellan',
+          'Amerigo Vespucci'
+        ],
+        correct: 1,
+        en: 'Sailing around the southern tip of Africa into the Indian Ocean, Portuguese navigator Vasco da Gama reached India in 1498, opening a direct maritime trade route to Asia.',
+        am: 'ፖርቹጋላዊው አሳሽ ቫስኮ ዳ ጋማ (Vasco da Gama) በ1498 ዓ.ም በአፍሪካ ደቡባዊ ጫፍ ዞሮ ወደ ሕንድ እና ሩቅ ምሥራቅ የሚወስድ አዲስ የባህር መስመር አገኘ።'
+      },
+      {
+        id: 31,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Naming of America',
+        question: 'After which Italian mapmaker was the newly \'discovered\' continent of America named?',
+        options: [
+          'Dante Alighieri',
+          'Leonardo da Vinci',
+          'Amerigo Vespucci',
+          'Marco Polo'
+        ],
+        correct: 2,
+        en: 'Christopher Columbus reached the Americas in 1492 believing he had reached Asia, but the "New World" was later named America after the Italian mapmaker Amerigo Vespucci.',
+        am: 'ክርስቶፈር ኮሎምበስ በ1492 ዓ.ም አሜሪካ ቢደርስም አዲስ አህጉር ማግኘቱን ሳያውቅ ሞተ፤ አህጉሪቱም ስሟን ያገኘችው አሜሪጎ ቬስፑቺ (Amerigo Vespucci) ከተባለ ጣሊያናዊ የካርታ ባለሙያ ነው።'
+      },
+      {
+        id: 32,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Circumnavigation',
+        question: 'Between 1519 and 1522, whose expedition completed the first circumnavigation of the globe in the service of Spain?',
+        options: [
+          'Prince Henry the Navigator',
+          'Bartholomeu Dias',
+          'Vasco da Gama',
+          'Ferdinand Magellan'
+        ],
+        correct: 3,
+        en: 'Ferdinand Magellan, a Portuguese navigator sailing in the service of Spain, led the expedition that circumnavigated the Earth between 1519 and 1522.',
+        am: 'ፖርቹጋላዊው ፈርዲናንድ ማጄላን (Ferdinand Magellan) በስፔን መንግሥት ድጋፍ ከ1519 እስከ 1522 ዓ.ም ባደረገው ጉዞ ዓለምን ለመጀመሪያ ጊዜ በመርከብ ዞረ።'
+      },
+      {
+        id: 33,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — The Renaissance',
+        question: 'What does the word \'Renaissance\' literally signify, and where did the movement originate in the 14th century?',
+        options: [
+          '\'Rebirth\' of learning; originated in Italy',
+          '\'Religious reform\'; originated in Germany',
+          '\'Industrial growth\'; originated in Britain',
+          '\'Imperial expansion\'; originated in Spain'
+        ],
+        correct: 0,
+        en: 'The term "Renaissance" means "rebirth" of classical Greek and Roman learning. It began in the urban city-states of Italy in the 14th century and spread across Europe through the 17th century.',
+        am: '"ሬኔሳንስ" (Renaissance) የሚለው ቃል የጥንት ግሪክና ሮም እውቀት "ዳግም መወለድ" ወይም መታደስ ማለት ሲሆን በ14ኛው መቶ ክፍለ ዘመን በጣሊያን ተጀምሮ ወደ ሌሎች የአውሮፓ ሀገራት ተስፋፋ።'
+      },
+      {
+        id: 34,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Renaissance Literature',
+        question: 'Which linguistic shift characterized Renaissance literature as writers moved away from the exclusive use of Latin?',
+        options: [
+          'Adoption of ancient Greek hieroglyphics',
+          'Use of vernacular (national) languages such as Italian and English',
+          'Mandatory writing in Church Slavonic',
+          'Replacement of written books with oral poetry'
+        ],
+        correct: 1,
+        en: 'A defining feature of the Renaissance was the shift from writing exclusively in Latin to writing in the vernacular—national spoken languages such as Italian, English, German, and Spanish.',
+        am: 'በሬኔሳንስ ዘመን ከታዩት ዋና ዋና ለውጦች አንዱ ጸሐፊዎች በላቲን ቋንቋ ብቻ ከመጻፍ ይልቅ እንደ ጣሊያንኛ እና እንግሊዝኛ ባሉ የየሀገሩ ብሔራዊ ቋንቋዎች (Vernacular) መጻፍ መጀመራቸው ነው።'
+      },
+      {
+        id: 35,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Renaissance Writers',
+        question: 'Which Renaissance author wrote the famous literary work \'Utopia\'?',
+        options: [
+          'Dante Alighieri',
+          'Miguel de Cervantes',
+          'Thomas More',
+          'William Shakespeare'
+        ],
+        correct: 2,
+        en: 'English humanist writer Thomas More authored "Utopia," while Dante Alighieri wrote "Divine Comedy," Cervantes wrote "Don Quixote," and William Shakespeare wrote renowned plays.',
+        am: 'በሬኔሳንስ ዘመን ታዋቂውን "ዩቶፒያ" (Utopia) የተሰኘ መጽሐፍ የጻፈው እንግሊዛዊው ቶማስ ሞር (Thomas More) ነው።'
+      },
+      {
+        id: 36,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Renaissance Art',
+        question: 'Which Italian Renaissance artist painted the \'Last Supper\' and the \'Mona Lisa\'?',
+        options: [
+          'Michelangelo',
+          'Raphael',
+          'Dante Alighieri',
+          'Leonardo da Vinci'
+        ],
+        correct: 3,
+        en: 'Italian Renaissance master Leonardo da Vinci painted both the "Last Supper" and the "Mona Lisa," whereas Michelangelo painted the "Creation of Adam" and sculpted "David."',
+        am: 'ታዋቂዎቹን "የመጨረሻው እራት" (Last Supper) እና "ሞናሊዛ" (Mona Lisa) የተሰኙ ስዕሎችን የሳለው ጣሊያናዊው የሬኔሳንስ ሊቅ ሊዮናርዶ ዳ ቪንቺ (Leonardo da Vinci) ነው።'
+      },
+      {
+        id: 37,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Renaissance Science',
+        question: 'What groundbreaking astronomical theory was declared by the Polish Renaissance scientist Nicholas Copernicus?',
+        options: [
+          'That the Earth revolves around the Sun',
+          'That all planets revolve around a stationary Earth',
+          'That the Moon is the center of the universe',
+          'That stars are fixed to a crystal sphere around Rome'
+        ],
+        correct: 0,
+        en: 'Polish astronomer Nicholas Copernicus challenged the traditional geocentric belief by declaring that the Earth revolves around the Sun (the heliocentric model).',
+        am: 'ፖላንዳዊው የሬኔሳንስ ሳይንቲስት ኒኮላስ ኮፐርኒከስ (Nicholas Copernicus) ቀደም ሲል ይታመን የነበረውን በመሻር መሬት በፀሐይ ዙሪያ እንደምትዞር አረጋገጠ።'
+      },
+      {
+        id: 38,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — The Reformation',
+        question: 'Who initiated the Protestant Reformation in Germany in 1517?',
+        options: [
+          'Jean Calvin',
+          'Martin Luther',
+          'John Knox',
+          'Ignatius Loyola'
+        ],
+        correct: 1,
+        en: 'The Protestant Reformation began in Germany in 1517 under the leadership of Martin Luther, leading to the emergence of Protestantism from the Roman Catholic Church.',
+        am: 'በ16ኛው መቶ ክፍለ ዘመን መጀመሪያ ላይ ፕሮቴስታንቲዝም ከካቶሊክ ቤተክርስቲያን እንዲወጣ ያደረገውን የተሐድሶ እንቅስቃሴ (Reformation) በ1517 ዓ.ም በጀርመን የጀመረው ማርቲን ሉተር (Martin Luther) ነው።'
+      },
+      {
+        id: 39,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Causes of Reformation',
+        question: 'Which church practice was strongly condemned by reformers as a major religious cause of the Reformation?',
+        options: [
+          'Translation of the Bible into German',
+          'Establishment of parish schools',
+          'The sale of indulgences and clerical corruption',
+          'Use of vernacular hymns in worship'
+        ],
+        correct: 2,
+        en: 'Religiously, the Reformation was sparked by widespread corruption among some church leaders and unacceptable practices such as the sale of indulgences.',
+        am: 'ለተሐድሶ እንቅስቃሴ (Reformation) መነሳት ዋነኛ ሃይማኖታዊ ምክንያት የነበረው የአንዳንድ የቤተክርስቲያን መሪዎች ሙስና እና የኃጢአት ስርየት ወረቀት ሽያጭ (Sale of indulgences) መስፋፋት ነበር።'
+      },
+      {
+        id: 40,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Calvinism',
+        question: 'By what name were the French followers of Jean Calvin\'s Protestant teachings known?',
+        options: [
+          'Presbyterians',
+          'Anglicans',
+          'Jesuits',
+          'Huguenots'
+        ],
+        correct: 3,
+        en: 'French reformer Jean Calvin established a Protestant church in Switzerland, and his Calvinist followers in France became known as Huguenots.',
+        am: 'ፈረንሳዊው የተሐድሶ አራማጅ ዣን ካልቪን (Jean Calvin) ያስተማረውን የፕሮቴስታንት እምነት በፈረንሳይ የተከተሉ ሰዎች ሁገኖቶች (Huguenots) ተብለው ይጠሩ ነበር።'
+      },
+      {
+        id: 41,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Scottish Reformation',
+        question: 'Which Protestant denomination was established in Scotland in 1560 by John Knox?',
+        options: [
+          'Presbyterian Church',
+          'Lutheran Church',
+          'Anglican Church',
+          'Methodist Church'
+        ],
+        correct: 0,
+        en: 'In 1560, Scottish reformer John Knox founded his branch of Calvinist Protestantism in Scotland, known as the Presbyterian Church.',
+        am: 'ስኮትላንዳዊው ጆን ኖክስ (John Knox) በ1560 ዓ.ም በስኮትላንድ የመሠረተው የካልቪኒስት ፕሮቴስታንት ቤተክርስቲያን ፕሬስባይቴሪያን (Presbyterian) ይባላል።'
+      },
+      {
+        id: 42,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Counter-Reformation',
+        question: 'Who founded the Society of Jesus (Jesuits) in Spain in 1534 as part of the Catholic Counter-Reformation?',
+        options: [
+          'Pope Urban VII',
+          'Ignatius Loyola',
+          'King Henry VIII',
+          'Thomas More'
+        ],
+        correct: 1,
+        en: 'In response to the Protestant challenge, Ignatius Loyola founded the Society of Jesus (whose members were called Jesuits) in Spain in 1534 to reform and spread Catholicism.',
+        am: 'የካቶሊክ ቤተክርስቲያን የፕሮቴስታንት እንቅስቃሴን ለመመከት ባደረገችው የፀረ-ተሐድሶ እንቅስቃሴ (Counter-Reformation) ኢግናቲየስ ሎዮላ (Ignatius Loyola) በ1534 ዓ.ም በስፔን የኢየሱሳውያንን ማኅበር (Jesuits) መሠረተ።'
+      },
+      {
+        id: 43,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Thirty Years\' War',
+        question: 'Which 1648 treaty brought an end to the Thirty Years\' War in Germany?',
+        options: [
+          'Edict of Milan',
+          'Treaty of Tordesillas',
+          'Peace of Westphalia',
+          'Council of Trent'
+        ],
+        correct: 2,
+        en: 'The devastating Thirty Years’ War (1618–1648) between Catholics and Protestants in Germany was brought to an end by the Peace of Westphalia in 1648.',
+        am: 'ከ1618 እስከ 1648 ዓ.ም በጀርመን የተካሄደውን የሠላሳ ዓመታት ጦርነት (Thirty Years\' War) ያስቆመው በ1648 ዓ.ም የተፈረመው የዌስትፋሊያ ስምምነት (Peace of Westphalia) ነው።'
+      },
+      {
+        id: 44,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Industrial Revolution',
+        question: 'In which country and decade did the Industrial Revolution first begin?',
+        options: [
+          'United States in the 1800s',
+          'Germany in the 1840s',
+          'France in the 1750s',
+          'Great Britain in the 1780s'
+        ],
+        correct: 3,
+        en: 'The Industrial Revolution—the shift from manual hand production to machine manufacturing in factories—began in Great Britain in the 1780s before spreading to continental Europe and North America.',
+        am: 'የእጅ ሥራን በፋብሪካ ማሽኖች የመተካት ሂደት የሆነው የኢንዱስትሪ አብዮት ለመጀመሪያ ጊዜ የተጀመረው በ1780ዎቹ በታላቋ ብሪታንያ (Great Britain) ነው።'
+      },
+      {
+        id: 45,
+        type: 'mcq',
+        category: 'Part I: Multiple Choice — Steam Power',
+        question: 'Who improved the steam engine between 1782 and 1784 so that it could operate all kinds of factory machinery?',
+        options: [
+          'James Watt',
+          'Thomas Newcomen',
+          'Thomas Savery',
+          'George Stephenson'
+        ],
+        correct: 0,
+        en: 'Building on earlier pumps by Savery and Newcomen, James Watt improved the steam engine between 1782 and 1784, adapting it to power factory machinery, steamboats, and railway locomotives.',
+        am: 'ከ1782 እስከ 1784 ዓ.ም ባለው ጊዜ ውስጥ የእንፋሎት ሞተርን (Steam engine) በማሻሻል ለተለያዩ የፋብሪካ ማሽኖች አገልግሎት እንዲውል ያደረገው ጀምስ ዋት (James Watt) ነው።'
+      },
+
+      // --- 5 INTERACTIVE MATCHING ITEMS (From Unit 4 Review Questions) ---
+      {
+        id: 46,
+        type: 'matching',
+        category: 'Part II: Interactive Matching — World Civilizations & Terms',
+        question: 'Match the historical term in Column A with its correct description in Column B:',
+        promptItem: 'Column A Item 1: Qin',
+        options: [
+          'A. Mona Lisa',
+          'B. Istanbul',
+          'C. First Chinese imperial dynasty',
+          'D. Medieval European soldiers',
+          'E. Arabia before Islam'
+        ],
+        correct: 2,
+        en: 'Qin was the first imperial dynasty of China, initiating the long succession of Chinese imperial dynasties that lasted until the fall of the Qing dynasty in 1911/1912.',
+        am: 'ቺን (Qin) የቻይና የመጀመሪያው ንጉሣዊ ሥርወ መንግሥት ሲሆን እስከ 1911/1912 ዓ.ም ለዘለቀው የቻይና ነገሥታት ተከታታይ አገዛዝ መሠረት የጣለ ነው።'
+      },
+      {
+        id: 47,
+        type: 'matching',
+        category: 'Part II: Interactive Matching — World Civilizations & Terms',
+        question: 'Match the historical figure in Column A with their famous achievement in Column B:',
+        promptItem: 'Column A Item 2: Leonardo da Vinci',
+        options: [
+          'A. Mona Lisa',
+          'B. Istanbul',
+          'C. First Chinese imperial dynasty',
+          'D. Medieval European soldiers',
+          'E. Arabia before Islam'
+        ],
+        correct: 0,
+        en: 'Leonardo da Vinci was an iconic Italian Renaissance painter and polymath famous for masterpieces including the "Mona Lisa" and the "Last Supper."',
+        am: 'ሊዮናርዶ ዳ ቪንቺ (Leonardo da Vinci) በሬኔሳንስ ዘመን የነበረ ታዋቂ ጣሊያናዊ ሰዓሊ ሲሆን "ሞናሊዛ" (Mona Lisa) የተሰኘውን ዝነኛ ስዕል የሳለ ነው።'
+      },
+      {
+        id: 48,
+        type: 'matching',
+        category: 'Part II: Interactive Matching — World Civilizations & Terms',
+        question: 'Match the medieval social group in Column A with its correct description in Column B:',
+        promptItem: 'Column A Item 3: Knights',
+        options: [
+          'A. Mona Lisa',
+          'B. Istanbul',
+          'C. First Chinese imperial dynasty',
+          'D. Medieval European soldiers',
+          'E. Arabia before Islam'
+        ],
+        correct: 3,
+        en: 'Knights were mounted medieval European soldiers who served feudal lords in exchange for fiefs and practiced a code of conduct known as chivalry.',
+        am: 'ናይቶች (Knights) በመካከለኛው ዘመን አውሮፓ ለፊውዳል ጌቶች ወታደራዊ አገልግሎት ይሰጡ የነበሩ የታጠቁ ወታደሮች ነበሩ።'
+      },
+      {
+        id: 49,
+        type: 'matching',
+        category: 'Part II: Interactive Matching — World Civilizations & Terms',
+        question: 'Match the historic city in Column A with its modern name in Column B:',
+        promptItem: 'Column A Item 4: Constantinople',
+        options: [
+          'A. Mona Lisa',
+          'B. Istanbul',
+          'C. First Chinese imperial dynasty',
+          'D. Medieval European soldiers',
+          'E. Arabia before Islam'
+        ],
+        correct: 1,
+        en: 'Constantinople, the former capital of the Byzantine Empire, was conquered by the Ottoman Turks in 1453 and renamed Istanbul.',
+        am: 'የባይዛንታይን ግዛት ዋና ከተማ የነበረችው ቁስጥንጥንያ (Constantinople) በ1453 ዓ.ም በኦቶማን ቱርኮች ከተያዘች በኋላ ስሟ ወደ ኢስታንቡል (Istanbul) ተቀይሯል።'
+      },
+      {
+        id: 50,
+        type: 'matching',
+        category: 'Part II: Interactive Matching — World Civilizations & Terms',
+        question: 'Match the religious concept in Column A with its historical context in Column B:',
+        promptItem: 'Column A Item 5: Polytheism',
+        options: [
+          'A. Mona Lisa',
+          'B. Istanbul',
+          'C. First Chinese imperial dynasty',
+          'D. Medieval European soldiers',
+          'E. Arabia before Islam'
+        ],
+        correct: 4,
+        en: 'Before the rise of Islam in the early seventh century AD, the peoples of the Arabian Peninsula predominantly practiced polytheism (worship of multiple deities).',
+        am: 'በ7ኛው መቶ ክፍለ ዘመን መጀመሪያ ላይ እስልምና ከመነሳቱ በፊት በዓረቢያ ባሕረ ገብ መሬት የነበሩ ሕዝቦች ብዙ አማልክትን የማምለክ እምነት (Polytheism) ይከተሉ ነበር።'
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let studentName = '';
+    let studentId = '';
+    let currentIndex = 0;
+    let userAnswers = new Array(quizItems.length).fill(null);
+    let autoNarrate = true;
+    let selectedVoice = null;
+    let submissionsLog = JSON.parse(localStorage.getItem('g9_hist_u4_submissions') || '[]');
+
+    // =========================================================================
+    // DEDICATED BRITISH FEMALE NARRATOR (Web Speech API)
+    // =========================================================================
+    function loadBritishFemaleVoice() {
+      if (!('speechSynthesis' in window)) {
+        document.getElementById('voiceDetectedLabel').textContent = 'Speech Synthesis Unsupported';
+        return;
+      }
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      const preferredNames = [
+        'Google UK English Female',
+        'Microsoft Hazel',
+        'Microsoft Libby',
+        'Microsoft Sonia',
+        'Kate',
+        'Serena',
+        'Fiona',
+        'Martha',
+        'Stephanie'
+      ];
+
+      let found = null;
+      for (const name of preferredNames) {
+        found = voices.find(v => v.name.includes(name));
+        if (found) break;
+      }
+      if (!found) {
+        found = voices.find(v => (v.lang === 'en-GB' || v.lang === 'en_GB') && /female|woman|girl|hazel|libby|sonia|kate|serena/i.test(v.name));
+      }
+      if (!found) {
+        found = voices.find(v => v.lang === 'en-GB' || v.lang === 'en_GB');
+      }
+      if (!found) {
+        found = voices.find(v => v.lang.startsWith('en'));
+      }
+
+      selectedVoice = found || voices[0];
+      const labelEl = document.getElementById('voiceDetectedLabel');
+      if (labelEl && selectedVoice) {
+        labelEl.textContent = `${selectedVoice.name} (${selectedVoice.lang})`;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      loadBritishFemaleVoice();
+      window.speechSynthesis.onvoiceschanged = loadBritishFemaleVoice;
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (!selectedVoice) loadBritishFemaleVoice();
+      if (selectedVoice) utterance.voice = selectedVoice;
+      utterance.lang = 'en-GB';
+      utterance.rate = 0.98;
+      utterance.pitch = 1.08;
+
+      const btn = document.getElementById('narratorToggleBtn');
+      utterance.onstart = () => btn.classList.add('speaking-pulse');
+      utterance.onend = () => btn.classList.remove('speaking-pulse');
+      utterance.onerror = () => btn.classList.remove('speaking-pulse');
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleAutoNarrate() {
+      autoNarrate = !autoNarrate;
+      const statusText = document.getElementById('narratorStatusText');
+      const btn = document.getElementById('narratorToggleBtn');
+      if (autoNarrate) {
+        statusText.textContent = 'UK Voice: ON';
+        btn.classList.remove('bg-slate-600');
+        btn.classList.add('bg-indigo-700');
+        showToast('British female narrator enabled.');
+        narrateCurrentScreen();
+      } else {
+        window.speechSynthesis.cancel();
+        statusText.textContent = 'UK Voice: OFF';
+        btn.classList.remove('bg-indigo-700');
+        btn.classList.add('bg-slate-600');
+        showToast('Narrator muted.');
+      }
+    }
+
+    function testBritishVoice() {
+      speakText('Good day! Welcome to your Grade 9 History Unit 4 interactive examination on the Middle Ages and Early Modern World. Please enter your full name and student ID number to begin.');
+    }
+
+    function narrateCurrentScreen() {
+      if (!document.getElementById('welcomeScreen').classList.contains('hidden')) {
+        testBritishVoice();
+        return;
+      }
+      if (!document.getElementById('quizScreen').classList.contains('hidden')) {
+        const item = quizItems[currentIndex];
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        let script = `Question ${item.id}. ${item.question} `;
+        if (item.type === 'matching') {
+          script += `${item.promptItem}. `;
+        }
+        item.options.forEach((opt, i) => {
+          const cleanOpt = item.type === 'matching' ? opt : `${letters[i]}. ${opt}`;
+          script += `Option ${cleanOpt}. `;
+        });
+        speakText(script);
+      }
+    }
+
+    function narrateExplanation() {
+      const item = quizItems[currentIndex];
+      speakText(item.en);
+    }
+
+    // =========================================================================
+    // TOAST NOTIFICATION HELPER (NO alert() USED)
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3600);
+    }
+
+    // =========================================================================
+    // NAVIGATION & QUIZ LOGIC
+    // =========================================================================
+    function updateSubmissionBadge() {
+      document.getElementById('submissionBadge').textContent = submissionsLog.length;
+    }
+    updateSubmissionBadge();
+
+    function startQuiz(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('studentName').value.trim();
+      const idInput = document.getElementById('studentId').value.trim();
+      if (!nameInput || !idInput) {
+        showToast('Please enter both your Full Name and Student ID Number.');
+        return;
+      }
+      studentName = nameInput;
+      studentId = idInput;
+      currentIndex = 0;
+      userAnswers = new Array(quizItems.length).fill(null);
+
+      document.getElementById('displayStudentName').textContent = studentName;
+      document.getElementById('displayStudentId').textContent = `ID: ${studentId}`;
+
+      document.getElementById('welcomeScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('teacherScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+
+      buildQuestionGrid();
+      renderQuestion();
+    }
+
+    function buildQuestionGrid() {
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      quizItems.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `navPill_${idx}`;
+        btn.textContent = item.id;
+        btn.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
+        };
+        btn.className = 'w-8 h-8 rounded-lg text-xs font-bold shrink-0 border transition flex items-center justify-center';
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateQuestionGridStyles() {
+      quizItems.forEach((item, idx) => {
+        const pill = document.getElementById(`navPill_${idx}`);
+        if (!pill) return;
+        const ans = userAnswers[idx];
+        let classes = 'w-8 h-8 rounded-lg text-xs font-bold shrink-0 border transition flex items-center justify-center ';
+        if (idx === currentIndex) {
+          classes += 'ring-2 ring-slate-900 scale-105 ';
+        }
+        if (ans === null) {
+          classes += 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100';
+        } else if (ans === item.correct) {
+          classes += 'bg-emerald-600 text-white border-emerald-700';
+        } else {
+          classes += 'bg-rose-600 text-white border-rose-700';
+        }
+        pill.className = classes;
+      });
+    }
+
+    function updateHeaderStats() {
+      let score = 0;
+      let answered = 0;
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          answered++;
+          if (ans === quizItems[idx].correct) score++;
+        }
+      });
+      document.getElementById('liveScore').textContent = score;
+      document.getElementById('answeredCount').textContent = answered;
+      const pct = Math.round(((currentIndex + 1) / quizItems.length) * 100);
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      const item = quizItems[currentIndex];
+      const selected = userAnswers[currentIndex];
+      const isLocked = selected !== null;
+
+      document.getElementById('questionCategoryBadge').textContent = item.category;
+      document.getElementById('questionNumberLabel').textContent = `Question ${item.id} of ${quizItems.length}`;
+      document.getElementById('questionText').textContent = item.question;
+
+      // Matching item prompt box
+      const matchingBox = document.getElementById('matchingPromptBox');
+      if (item.type === 'matching') {
+        matchingBox.textContent = item.promptItem;
+        matchingBox.classList.remove('hidden');
+      } else {
+        matchingBox.classList.add('hidden');
+      }
+
+      // Lock badge
+      const lockBadge = document.getElementById('lockBadge');
+      if (isLocked) {
+        lockBadge.classList.remove('hidden');
+      } else {
+        lockBadge.classList.add('hidden');
+      }
+
+      // Render Options
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      const maxLen = Math.max(...item.options.map(o => o.length));
+      if (item.type === 'mcq' && maxLen <= 42) {
+        container.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+      } else {
+        container.className = 'grid grid-cols-1 gap-3';
+      }
+
+      item.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isLocked;
+
+        let baseStyle = 'option-btn w-full text-left p-4 rounded-2xl border-2 flex items-center justify-between gap-3 font-medium text-sm sm:text-base ';
+        let badgeStyle = 'w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 ';
+        let statusTag = '';
+
+        if (!isLocked) {
+          baseStyle += 'bg-white border-slate-200 hover:border-indigo-600 hover:bg-indigo-50/40 text-slate-800 cursor-pointer';
+          badgeStyle += 'bg-slate-100 text-slate-700';
+        } else {
+          btn.classList.add('cursor-not-allowed');
+          if (optIdx === item.correct) {
+            baseStyle += 'bg-emerald-50 border-emerald-600 text-emerald-950 shadow-sm';
+            badgeStyle += 'bg-emerald-600 text-white';
+            statusTag = '<span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-lg bg-emerald-600 text-white shrink-0">Correct Answer</span>';
+          } else if (optIdx === selected && selected !== item.correct) {
+            baseStyle += 'bg-rose-50 border-rose-600 text-rose-950';
+            badgeStyle += 'bg-rose-600 text-white';
+            statusTag = '<span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-lg bg-rose-600 text-white shrink-0">Your Choice (Wrong)</span>';
+          } else {
+            baseStyle += 'bg-slate-50/70 border-slate-200 text-slate-400 opacity-75';
+            badgeStyle += 'bg-slate-200 text-slate-500';
+          }
+        }
+
+        btn.className = baseStyle;
+        btn.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="${badgeStyle}">${letters[optIdx]}</span>
+            <span>${optText}</span>
+          </div>
+          ${statusTag}
+        `;
+
+        if (!isLocked) {
+          btn.onclick = () => selectOption(optIdx);
+        }
+
+        container.appendChild(btn);
+      });
+
+      // Instant Feedback & Bilingual Explanation
+      const fbPanel = document.getElementById('feedbackPanel');
+      if (isLocked) {
+        const isCorrect = selected === item.correct;
+        fbPanel.classList.remove('hidden', 'bg-emerald-50/90', 'border-emerald-300', 'bg-rose-50/90', 'border-rose-300');
+        const statusBadge = document.getElementById('feedbackStatusBadge');
+        const correctLabel = document.getElementById('feedbackCorrectLabel');
+
+        if (isCorrect) {
+          fbPanel.classList.add('bg-emerald-50/90', 'border-emerald-300');
+          statusBadge.className = 'px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wide bg-emerald-600 text-white';
+          statusBadge.textContent = 'Correct!';
+          correctLabel.className = 'text-sm font-bold text-emerald-900';
+          correctLabel.textContent = `Well done! Option ${letters[item.correct]} is accurate.`;
+        } else {
+          fbPanel.classList.add('bg-rose-50/90', 'border-rose-300');
+          statusBadge.className = 'px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wide bg-rose-600 text-white';
+          statusBadge.textContent = 'Incorrect — Locked';
+          correctLabel.className = 'text-sm font-bold text-rose-900';
+          correctLabel.textContent = `Correct Answer: ${letters[item.correct]} (${item.options[item.correct]})`;
+        }
+
+        document.getElementById('explanationEn').textContent = item.en;
+        document.getElementById('explanationAm').textContent = item.am;
+      } else {
+        fbPanel.classList.add('hidden');
+      }
+
+      // Navigation buttons state
+      document.getElementById('backBtn').disabled = currentIndex === 0;
+      const skipText = document.getElementById('skipBtnText');
+      if (currentIndex === quizItems.length - 1) {
+        skipText.textContent = 'Jump to First Unanswered';
+      } else {
+        skipText.textContent = isLocked ? 'Next Question' : 'Skip / Jump Next';
+      }
+
+      updateHeaderStats();
+      updateQuestionGridStyles();
+
+      if (autoNarrate && !isLocked) {
+        narrateCurrentScreen();
+      }
+    }
+
+    function selectOption(optIdx) {
+      if (userAnswers[currentIndex] !== null) return;
+
+      userAnswers[currentIndex] = optIdx;
+      const item = quizItems[currentIndex];
+      const isCorrect = optIdx === item.correct;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      renderQuestion();
+
+      if (autoNarrate) {
+        const feedbackSpeech = isCorrect
+          ? `Correct! ${item.en}`
+          : `Incorrect. The correct answer is Option ${letters[item.correct]}, ${item.options[item.correct]}. ${item.en}`;
+        speakText(feedbackSpeech);
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function skipOrNextQuestion() {
+      if (currentIndex < quizItems.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        jumpToNextUnanswered();
+      }
+    }
+
+    function jumpToNextUnanswered() {
+      for (let i = currentIndex + 1; i < quizItems.length; i++) {
+        if (userAnswers[i] === null) {
+          currentIndex = i;
+          renderQuestion();
+          return;
+        }
+      }
+      for (let i = 0; i < currentIndex; i++) {
+        if (userAnswers[i] === null) {
+          currentIndex = i;
+          renderQuestion();
+          return;
+        }
+      }
+      showToast('All 50 questions have been answered! You may submit your exam now.');
+    }
+
+    // =========================================================================
+    // AUTO-GRADING, EMAIL REPORT & TEACHER DASHBOARD
+    // =========================================================================
+    function calculateLetterGrade(pct) {
+      if (pct >= 90) return 'A+';
+      if (pct >= 85) return 'A';
+      if (pct >= 80) return 'A-';
+      if (pct >= 75) return 'B+';
+      if (pct >= 70) return 'B';
+      if (pct >= 65) return 'B-';
+      if (pct >= 60) return 'C+';
+      if (pct >= 50) return 'C';
+      if (pct >= 40) return 'D';
+      return 'F';
+    }
+
+    function buildEmailBody(record) {
+      const lines = [
+        'GRADE 9 HISTORY — UNIT 4 EXAMINATION SCORE REPORT',
+        '==================================================',
+        `Student Full Name : ${record.name}`,
+        `Student ID Number : ${record.id}`,
+        `Date & Time       : ${record.timestamp}`,
+        `Final Score       : ${record.score} / ${record.total}`,
+        `Percentage        : ${record.percentage}%`,
+        `Letter Grade      : ${record.grade}`,
+        `Unanswered Items  : ${record.unanswered}`,
+        '==================================================',
+        'Item-by-Item Summary:',
+        record.itemSummary
+      ];
+      return lines.join('\n');
+    }
+
+    function submitQuiz() {
+      window.speechSynthesis.cancel();
+      let score = 0;
+      let unanswered = 0;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const summaryParts = [];
+
+      quizItems.forEach((item, idx) => {
+        const ans = userAnswers[idx];
+        if (ans === null) {
+          unanswered++;
+          summaryParts.push(`Q${item.id}: Skipped (Correct: ${letters[item.correct]})`);
+        } else if (ans === item.correct) {
+          score++;
+          summaryParts.push(`Q${item.id}: ${letters[ans]} [Correct]`);
+        } else {
+          summaryParts.push(`Q${item.id}: ${letters[ans]} [Wrong, Correct: ${letters[item.correct]}]`);
+        }
+      });
+
+      const percentage = Math.round((score / quizItems.length) * 100);
+      const grade = calculateLetterGrade(percentage);
+      const timestamp = new Date().toLocaleString();
+
+      const record = {
+        name: studentName,
+        id: studentId,
+        score,
+        total: quizItems.length,
+        percentage,
+        grade,
+        unanswered,
+        timestamp,
+        itemSummary: summaryParts.join(' | ')
+      };
+
+      submissionsLog.unshift(record);
+      localStorage.setItem('g9_hist_u4_submissions', JSON.stringify(submissionsLog));
+      updateSubmissionBadge();
+
+      document.getElementById('resStudentName').textContent = studentName;
+      document.getElementById('resStudentId').textContent = `Student ID: ${studentId}`;
+      document.getElementById('resTotalScore').textContent = `${score} / ${quizItems.length}`;
+      document.getElementById('resPercentage').textContent = `${percentage}%`;
+      document.getElementById('resLetterGrade').textContent = grade;
+      document.getElementById('resUnanswered').textContent = unanswered;
+
+      const subject = encodeURIComponent(`Grade 9 History Unit 4 Score — ${studentName} (ID: ${studentId}) — ${score}/${quizItems.length} (${percentage}%)`);
+      const body = encodeURIComponent(buildEmailBody(record));
+      document.getElementById('mailtoLink').href = `mailto:mesayferedegn2@gmail.com?subject=${subject}&body=${body}`;
+
+      renderFullReview();
+
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (autoNarrate) {
+        speakText(`Examination submitted, ${studentName}. Your final score is ${score} out of ${quizItems.length}, which is ${percentage} percent, Grade ${grade}. You may now click Send Score via Email to notify your teacher.`);
+      }
+    }
+
+    function copyReportToClipboard() {
+      if (!submissionsLog.length) return;
+      const text = buildEmailBody(submissionsLog[0]);
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('Score report copied to clipboard! Ready to paste into email.');
+    }
+
+    function renderFullReview() {
+      const list = document.getElementById('reviewList');
+      list.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      quizItems.forEach((item, idx) => {
+        const ans = userAnswers[idx];
+        const isCorrect = ans === item.correct;
+        const card = document.createElement('div');
+        card.className = `p-4 sm:p-5 rounded-2xl border ${isCorrect ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200'}`;
+
+        const userChoiceText = ans === null
+          ? '<span class="text-amber-700 font-bold">Not Answered</span>'
+          : `<span class="${isCorrect ? 'text-emerald-700' : 'text-rose-700'} font-bold">${letters[ans]}. ${item.options[ans]}</span>`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-extrabold uppercase text-slate-500">Question ${item.id} &bull; ${item.type === 'matching' ? 'Matching' : 'MCQ'}</span>
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${isCorrect ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+              ${isCorrect ? 'Correct (+1)' : 'Incorrect (0)'}
+            </span>
+          </div>
+          <p class="font-bold text-slate-900 text-sm sm:text-base mb-2">${item.question} ${item.type === 'matching' ? `— <em>${item.promptItem}</em>` : ''}</p>
+          <div class="text-xs sm:text-sm space-y-1 mb-3">
+            <div>Your Answer: ${userChoiceText}</div>
+            <div>Correct Answer: <span class="text-emerald-800 font-bold">${letters[item.correct]}. ${item.options[item.correct]}</span></div>
+          </div>
+          <div class="text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200 space-y-1.5">
+            <p><strong>EN:</strong> ${item.en}</p>
+            <p class="ethiopic"><strong>አማርኛ:</strong> ${item.am}</p>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function retakeQuiz() {
+      window.speechSynthesis.cancel();
+      document.getElementById('studentName').value = '';
+      document.getElementById('studentId').value = '';
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('teacherScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('welcomeScreen').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // TEACHER DASHBOARD FUNCTIONS
+    // =========================================================================
+    let previousActiveScreen = 'welcomeScreen';
+
+    function openTeacherDashboard() {
+      window.speechSynthesis.cancel();
+      ['welcomeScreen', 'quizScreen', 'resultScreen'].forEach(id => {
+        if (!document.getElementById(id).classList.contains('hidden')) {
+          previousActiveScreen = id;
+        }
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById('teacherScreen').classList.remove('hidden');
+      renderTeacherDashboard();
+    }
+
+    function closeTeacherDashboard() {
+      document.getElementById('teacherScreen').classList.add('hidden');
+      document.getElementById(previousActiveScreen).classList.remove('hidden');
+    }
+
+    function renderTeacherDashboard() {
+      const total = submissionsLog.length;
+      document.getElementById('dashTotalStudents').textContent = total;
+
+      if (total === 0) {
+        document.getElementById('dashAvgScore').textContent = '0%';
+        document.getElementById('dashHighScore').textContent = '0 / 50';
+        document.getElementById('dashPassRate').textContent = '0%';
+        return;
+      }
+
+      const avgPct = Math.round(submissionsLog.reduce((acc, r) => acc + r.percentage, 0) / total);
+      const highest = submissionsLog.reduce((max, r) => r.score > max ? r.score : max, 0);
+      const passed = submissionsLog.filter(r => r.percentage >= 50).length;
+      const passRate = Math.round((passed / total) * 100);
+
+      document.getElementById('dashAvgScore').textContent = `${avgPct}%`;
+      document.getElementById('dashHighScore').textContent = `${highest} / 50`;
+      document.getElementById('dashPassRate').textContent = `${passRate}%`;
+
+      const tbody = document.getElementById('dashboardTableBody');
+      tbody.innerHTML = '';
+
+      submissionsLog.forEach((rec, i) => {
+        const subject = encodeURIComponent(`Grade 9 History Unit 4 Score — ${rec.name} (ID: ${rec.id}) — ${rec.score}/${rec.total}`);
+        const body = encodeURIComponent(buildEmailBody(rec));
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-semibold text-slate-500">${i + 1}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">${rec.name}</td>
+          <td class="py-3 px-4 font-mono text-xs text-slate-700">${rec.id}</td>
+          <td class="py-3 px-4 font-extrabold text-indigo-800">${rec.score} / ${rec.total}</td>
+          <td class="py-3 px-4 font-semibold">${rec.percentage}%</td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-amber-100 text-amber-900">${rec.grade}</span></td>
+          <td class="py-3 px-4 text-xs text-slate-500">${rec.timestamp}</td>
+          <td class="py-3 px-4">
+            <a href="mailto:mesayferedegn2@gmail.com?subject=${subject}&body=${body}"
+               class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-700 text-white text-xs font-bold hover:bg-indigo-800 transition">
+              Email Teacher
+            </a>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportCSV() {
+      if (!submissionsLog.length) {
+        showToast('No student records available to export.');
+        return;
+      }
+      const headers = ['Full Name', 'Student ID', 'Score', 'Total', 'Percentage', 'Grade', 'Unanswered', 'Timestamp'];
+      const rows = submissionsLog.map(r => [
+        `"${r.name.replace(/"/g, '""')}"`,
+        `"${r.id.replace(/"/g, '""')}"`,
+        r.score,
+        r.total,
+        `${r.percentage}%`,
+        r.grade,
+        r.unanswered,
+        `"${r.timestamp}"`
+      ]);
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', 'Grade9_History_Unit4_Results.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('CSV results exported successfully.');
+    }
+  </script>
+</body>
+</html>
